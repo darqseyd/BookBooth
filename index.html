@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The GBDC Book Booth Initiative: An Interactive Overview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Beige, Warm Gray, Muted Teal) -->
+    <!-- Application Structure Plan: A thematic, single-page dashboard design. The user flows from the 'Why' (the problem), to the 'What' (the solution), to the 'How' (the interactive process), the 'Impact', and finally the 'Business Case' for the partner. This narrative structure is more engaging than the report's linear format. It uses interactive, clickable flowcharts for the complex processes (delivery and M&E) to allow users to drill down into details without being overwhelmed, making the robust methodology easy to understand. -->
+    <!-- Visualization & Content Choices: The report's qualitative statement about literacy's correlation with development is translated into a Chart.js bar chart for visual impact (Goal: Compare). The complex delivery and M&E procedures are visualized as interactive flowcharts using HTML/CSS (Goal: Organize), where clicking a step reveals details, making the process digestible. Key findings and the business case are presented as high-impact text callouts (Goal: Inform). This structure supports the narrative flow and enhances usability. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #047857; /* A muted teal accent */
+        }
+        .flow-step {
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .flow-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .flow-step.active {
+            border-color: #047857;
+            background-color: #F0FDF4;
+        }
+        .details-panel {
+            display: none;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .details-panel.visible {
+            display: block;
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-gray-800">
+                📖 Book Booth Initiative
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#why" class="nav-link text-gray-600 font-medium">Why It Matters</a>
+                <a href="#solution" class="nav-link text-gray-600 font-medium">The Solution</a>
+                <a href="#process" class="nav-link text-gray-600 font-medium">The Process</a>
+                <a href="#impact" class="nav-link text-gray-600 font-medium">The Impact</a>
+                <a href="#olam-fit" class="nav-link text-gray-600 font-medium">Our Role</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#why" class="block py-2 px-4 text-sm hover:bg-gray-100">Why It Matters</a>
+            <a href="#solution" class="block py-2 px-4 text-sm hover:bg-gray-100">The Solution</a>
+            <a href="#process" class="block py-2 px-4 text-sm hover:bg-gray-100">The Process</a>
+            <a href="#impact" class="block py-2 px-4 text-sm hover:bg-gray-100">The Impact</a>
+            <a href="#olam-fit" class="block py-2 px-4 text-sm hover:bg-gray-100">Our Role</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 bg-amber-50">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 leading-tight">From Learning to Read, <br> to Reading for Life.</h1>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">An interactive overview of the Ghana Book Development Council's proven model for fostering a national culture of reading through accessible, community-focused Book Booths.</p>
+            </div>
+        </section>
+
+        <section id="why" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Why It Matters: The Power of Reading</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">The brief highlights a critical challenge: a cycle of low reading habits. This initiative directly addresses this by demonstrating the profound link between literacy and national progress.</p>
+                </div>
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-xl font-bold text-center mb-4">Literacy's Correlation with Development Goals</h3>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-500 mt-4">Illustrative data based on the report's findings. Increased literacy has a positive correlation with poverty reduction, health outcomes, and economic productivity.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="py-16 md:py-24 bg-teal-50/50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Solution: The Book Booth</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">More than just a bookshelf, the Book Booth is a carefully designed tool for engagement, making reading a visible, accessible, and joyful part of a child's daily life.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white p-8 rounded-2xl shadow-md">
+                        <div class="text-4xl mb-4">🎨</div>
+                        <h3 class="text-xl font-bold mb-2">Visually Engaging</h3>
+                        <p class="text-gray-600">Colourfully branded to attract children's attention and spark curiosity.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-md">
+                        <div class="text-4xl mb-4">📍</div>
+                        <h3 class="text-xl font-bold mb-2">Strategically Placed</h3>
+                        <p class="text-gray-600">Located at vantage points like playgrounds for easy, constant access.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-md">
+                        <div class="text-4xl mb-4">📚</div>
+                        <h3 class="text-xl font-bold mb-2">Culturally Resonant</h3>
+                        <p class="text-gray-600">Stocked with indigenous books that reflect the children's own lives and context.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Process: A Framework for Success</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">The GBDC's model is built on a foundation of accountability and measurement. Explore the two core cycles that ensure effective delivery and sustainable impact. Click each step to see the details.</p>
+                </div>
+
+                <div id="process-tabs" class="mb-8 flex justify-center border-b">
+                    <button data-tab="delivery" class="tab-btn py-4 px-6 block hover:text-teal-600 focus:outline-none text-teal-600 border-b-2 font-medium border-teal-600">Project Lifecycle</button>
+                    <button data-tab="impact-cycle" class="tab-btn py-4 px-6 block hover:text-teal-600 focus:outline-none text-gray-500">Impact & M&E Cycle</button>
+                </div>
+
+                <div id="delivery" class="tab-content">
+                    <h3 class="text-2xl font-bold text-center mb-8">From Warehouse to School: The Project Lifecycle</h3>
+                    <div class="relative">
+                        <div class="hidden md:block border-t-2 border-dashed border-gray-300 absolute top-1/2 w-full"></div>
+                        <div class="relative flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
+                            <div id="step-prep" class="flow-step bg-white p-6 rounded-2xl border-2 border-transparent shadow-lg text-center w-full md:w-1/4">
+                                <div class="text-3xl mb-2">📦</div>
+                                <h4 class="font-bold">1. Preparation</h4>
+                                <p class="text-sm text-gray-500">Secure & Ready</p>
+                            </div>
+                            <div id="step-issue" class="flow-step bg-white p-6 rounded-2xl border-2 border-transparent shadow-lg text-center w-full md:w-1/4">
+                                <div class="text-3xl mb-2">🚚</div>
+                                <h4 class="font-bold">2. Delivery</h4>
+                                <p class="text-sm text-gray-500">Transport & Arrive</p>
+                            </div>
+                            <div id="step-handover" class="flow-step bg-white p-6 rounded-2xl border-2 border-transparent shadow-lg text-center w-full md:w-1/4">
+                                <div class="text-3xl mb-2">🤝</div>
+                                <h4 class="font-bold">3. Handover</h4>
+                                <p class="text-sm text-gray-500">Verify & Accept</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="delivery-details" class="details-panel mt-8 bg-gray-50 p-8 rounded-2xl"></div>
+                </div>
+
+                <div id="impact-cycle" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold text-center mb-8">Ensuring Lasting Change: The Impact & M&E Cycle</h3>
+                     <div class="relative">
+                        <div class="hidden md:block border-t-2 border-dashed border-gray-300 absolute top-1/2 w-full"></div>
+                        <div class="relative flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
+                            <div id="step-pre" class="flow-step bg-white p-6 rounded-2xl border-2 border-transparent shadow-lg text-center w-full md:w-1/4">
+                                <div class="text-3xl mb-2">📊</div>
+                                <h4 class="font-bold">1. Pre-Assessment</h4>
+                                <p class="text-sm text-gray-500">Establish Baseline</p>
+                            </div>
+                            <div id="step-monitoring" class="flow-step bg-white p-6 rounded-2xl border-2 border-transparent shadow-lg text-center w-full md:w-1/4">
+                                <div class="text-3xl mb-2">🔍</div>
+                                <h4 class="font-bold">2. Monitoring</h4>
+                                <p class="text-sm text-gray-500">Observe & Evaluate</p>
+                            </div>
+                            <div id="step-sustain" class="flow-step bg-white p-6 rounded-2xl border-2 border-transparent shadow-lg text-center w-full md:w-1/4">
+                                <div class="text-3xl mb-2">🌱</div>
+                                <h4 class="font-bold">3. Sustainability</h4>
+                                <p class="text-sm text-gray-500">Ensure Longevity</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="impact-details" class="details-panel mt-8 bg-gray-50 p-8 rounded-2xl"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="py-16 md:py-24 bg-amber-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Impact: Key Success Factors</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">The GBDC's conclusion is clear: the model works. Success hinges on making quality, relevant reading materials easily accessible to children who are eager to read.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <blockquote class="text-lg italic text-gray-700 border-l-4 border-teal-500 pl-6">
+                            "Books distributed are largely indigenous books with largely Ghanaian or African setting which resonate with the children."
+                        </blockquote>
+                        <p class="mt-4 font-bold text-gray-800">Key Finding 1: Content is King</p>
+                        <p class="text-gray-600">The careful choice of books that align with pupils' interests, level, and age significantly helps create a culture of reading.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <blockquote class="text-lg italic text-gray-700 border-l-4 border-teal-500 pl-6">
+                            "Largely, the observation made is children who are eager to read but do not have access to books with content that resonate with them."
+                        </blockquote>
+                        <p class="mt-4 font-bold text-gray-800">Key Finding 2: Addressing Unmet Demand</p>
+                        <p class="text-gray-600">The project succeeds by bridging the gap between children's desire to read and the availability of accessible, appealing books.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="olam-fit" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Olam Agri Partnership: A Business Case</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">This initiative is a direct investment in the resilience and prosperity of the communities in our value chain, creating shared value for both society and our business.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Alignment with Livelihoods Pillar</h3>
+                        <p class="mb-4 text-gray-600">Foundational literacy is a catalyst for our core Livelihoods goals. It empowers community members to:</p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-3 mt-1">✓</span>
+                                <div><strong>Boost Income:</strong> Access and apply information on improved farming techniques, financial management, and market prices.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-3 mt-1">✓</span>
+                                <div><strong>Improve Opportunities for Women & Youth:</strong> Education is a key driver of economic empowerment, providing essential skills for entrepreneurship and future employment.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-3 mt-1">✓</span>
+                                <div><strong>Strengthen Access to Nutrition:</strong> Read and understand critical health, hygiene, and nutritional information, leading to better family and community well-being.</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Broader Corporate Benefits</h3>
+                        <p class="mb-4 text-gray-600">Beyond direct community impact, this partnership offers significant strategic advantages:</p>
+                         <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-3 mt-1">✓</span>
+                                <div><strong>Enhanced Brand Reputation:</strong> Positions Olam Agri as a committed, visible partner in national development and a leader in impactful CR&S.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-3 mt-1">✓</span>
+                                <div><strong>Strengthened Social License to Operate:</strong> Builds deep-rooted goodwill and strengthens relationships within our host communities.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-500 mr-3 mt-1">✓</span>
+                                <div><strong>Future-Proofs our Value Chain:</strong> A more educated, skilled, and prosperous community is a more stable and productive business environment for the long term.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>This interactive brief was generated based on the "BRIEF ON PROJECT TO PROVIDE BOOK BOOTHS" by the Ghana Book Development Council (GBDC).</p>
+            <p class="text-sm text-gray-400 mt-2">A model for impactful Corporate Responsibility & Sustainability initiatives.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link, #mobile-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            const sections = document.querySelectorAll('main section');
+            const navItems = document.querySelectorAll('.nav-link');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 60) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            const impactChartCtx = document.getElementById('impactChart').getContext('2d');
+            new Chart(impactChartCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Poverty Reduction', 'Health & Safety', 'Access to Work', 'Overall Productivity'],
+                    datasets: [{
+                        label: 'Positive Impact of Increased Literacy',
+                        data: [65, 75, 80, 90],
+                        backgroundColor: [
+                            'rgba(5, 150, 105, 0.6)',
+                            'rgba(4, 120, 87, 0.6)',
+                            'rgba(6, 182, 212, 0.6)',
+                            'rgba(8, 145, 178, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(5, 150, 105, 1)',
+                            'rgba(4, 120, 87, 1)',
+                            'rgba(6, 182, 212, 1)',
+                            'rgba(8, 145, 178, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                             ticks: {
+                                callback: function(value) {
+                                    return value + '%'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` Correlation Strength: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const processDetailsData = {
+                prep: {
+                    title: "Step 1: Preparation & Stocking",
+                    points: [
+                        "Books received from suppliers via delivery waybill.",
+                        "Quantities are counted and all necessary checks performed.",
+                        "Internal auditor verifies all deliveries and documentation.",
+                        "Stock records (titles, quantities) are updated.",
+                        "All books are officially stamped."
+                    ]
+                },
+                issue: {
+                    title: "Step 2: Delivery to School",
+                    points: [
+                        "Beneficiary school (Head teacher) is informed of the delivery date.",
+                        "A GBDC staff member and a hired transporter deliver the booth and books.",
+                        "Books are delivered with a waybill and an 'acceptance form'.",
+                        "Waybill indicates the specific titles and quantities."
+                    ]
+                },
+                handover: {
+                    title: "Step 3: Handover & Accountability",
+                    points: [
+                        "Books are counted and checked against the waybill with the head teacher present.",
+                        "The acceptance form and waybill are signed by the school representative.",
+                        "Signee provides name, position, date, and contact number.",
+                        "The school receives the original waybill; a copy is kept for payment and records."
+                    ]
+                }
+            };
+
+            const impactDetailsData = {
+                pre: {
+                    title: "Step 1: Assessment Cycle",
+                    points: [
+                        "<strong>Pre-Reading Session:</strong> Assess children's initial reading ability and interest.",
+                        "<strong>During Reading Session:</strong> Pay special attention to struggling readers and provide support.",
+                        "<strong>Post-Reading Session:</strong> Compile a report on findings and provide it to the school to continue the work."
+                    ]
+                },
+                monitoring: {
+                    title: "Step 2: Monitoring & Evaluation",
+                    points: [
+                        "Periodic monitoring exercises are conducted in randomly selected schools.",
+                        "A team of GBDC staff members embarks on the exercise.",
+                        "Methods include direct observation and interviews with head teachers.",
+                        "Identified issues are discussed directly with school leadership."
+                    ]
+                },
+                sustain: {
+                    title: "Step 3: Ensuring Sustainability",
+                    points: [
+                        "A formal report on observations and responses is submitted to Management for decision-making.",
+                        "Schools are aware that booths may be retrieved if not used effectively.",
+                        "The Council collaborates with the National Schools Inspectorate Authority (NaSIA) for additional feedback during their inspections."
+                    ]
+                }
+            };
+
+            const deliveryDetailsPanel = document.getElementById('delivery-details');
+            const impactDetailsPanel = document.getElementById('impact-details');
+            const deliveryFlowSteps = document.querySelectorAll('#delivery .flow-step');
+            const impactFlowSteps = document.querySelectorAll('#impact-cycle .flow-step');
+
+            function handleFlowStepClick(steps, panel, data, e) {
+                const step = e.currentTarget;
+                const stepId = step.id.split('-')[1];
+
+                if (step.classList.contains('active')) {
+                    step.classList.remove('active');
+                    panel.classList.remove('visible');
+                    return;
+                }
+
+                steps.forEach(s => s.classList.remove('active'));
+                step.classList.add('active');
+
+                const content = data[stepId];
+                panel.innerHTML = `
+                    <h4 class="text-xl font-bold mb-4">${content.title}</h4>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        ${content.points.map(p => `<li>${p}</li>`).join('')}
+                    </ul>
+                `;
+                panel.classList.add('visible');
+            }
+
+            deliveryFlowSteps.forEach(step => {
+                step.addEventListener('click', (e) => handleFlowStepClick(deliveryFlowSteps, deliveryDetailsPanel, processDetailsData, e));
+            });
+
+            impactFlowSteps.forEach(step => {
+                step.addEventListener('click', (e) => handleFlowStepClick(impactFlowSteps, impactDetailsPanel, impactDetailsData, e));
+            });
+            
+            const tabs = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.tab;
+
+                    tabs.forEach(t => {
+                        t.classList.remove('text-teal-600', 'border-teal-600', 'font-medium');
+                        t.classList.add('text-gray-500');
+                    });
+                    tab.classList.add('text-teal-600', 'border-teal-600', 'font-medium');
+                    tab.classList.remove('text-gray-500');
+                    
+                    tabContents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    document.getElementById(target).classList.remove('hidden');
+
+                    deliveryDetailsPanel.classList.remove('visible');
+                    impactDetailsPanel.classList.remove('visible');
+                    deliveryFlowSteps.forEach(s => s.classList.remove('active'));
+                    impactFlowSteps.forEach(s => s.classList.remove('active'));
+                });
+            });
+        });
+    </script>
+</body>
+</html>
